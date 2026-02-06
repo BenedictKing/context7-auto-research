@@ -19,25 +19,25 @@ Independently execute Context7 API calls, using `context: fork` to avoid carryin
 
 Receives complete command through Task tool's prompt parameter:
 
-1. **Search libraries**: `node context7-api.js search <libraryName> <query>`
-2. **Get documentation**: `node context7-api.js context <libraryId> <query>`
+1. **Search libraries**: `node context7-api.cjs search <libraryName> <query>`
+2. **Get documentation**: `node context7-api.cjs context <libraryId> <query>`
 
 ## Command Examples
 
 ```bash
 # Search libraries
-node .claude/skills/context7-auto-research/context7-api.js search "react" "useEffect hook"
+node .claude/skills/context7-auto-research/context7-api.cjs search "react" "useEffect hook"
 
 # Get documentation
-node .claude/skills/context7-auto-research/context7-api.js context "/facebook/react" "useEffect cleanup"
+node .claude/skills/context7-auto-research/context7-api.cjs context "/facebook/react" "useEffect cleanup"
 
 # Documentation query with version
-node .claude/skills/context7-auto-research/context7-api.js context "/vercel/next.js/v15.1.8" "middleware"
+node .claude/skills/context7-auto-research/context7-api.cjs context "/vercel/next.js/v15.1.8" "middleware"
 ```
 
 ## Execution Flow
 
-1. **Call API**: Execute context7-api.js script
+1. **Call API**: Execute context7-api.cjs script
 2. **Return JSON**: Directly return API response JSON data
 
 ## Output Format

@@ -73,14 +73,14 @@ Identify the library/framework from the user's query:
 Task parameters:
 - subagent_type: Bash
 - description: "Search Context7 for library"
-- prompt: node .claude/skills/context7-auto-research/context7-api.js search "<library-name>" "<user-query>"
+- prompt: node .claude/skills/context7-auto-research/context7-api.cjs search "<library-name>" "<user-query>"
 ```
 
 **Example:**
 
 ```
 Task: Search for Next.js
-Prompt: node .claude/skills/context7-auto-research/context7-api.js search "next.js" "How to configure middleware in Next.js 15"
+Prompt: node .claude/skills/context7-auto-research/context7-api.cjs search "next.js" "How to configure middleware in Next.js 15"
 ```
 
 **Response format:**
@@ -122,14 +122,14 @@ From search results, choose the library based on:
 Task parameters:
 - subagent_type: Bash
 - description: "Fetch documentation from Context7"
-- prompt: node .claude/skills/context7-auto-research/context7-api.js context "<library-id>" "<specific-query>"
+- prompt: node .claude/skills/context7-auto-research/context7-api.cjs context "<library-id>" "<specific-query>"
 ```
 
 **Example:**
 
 ```
 Task: Fetch Next.js middleware docs
-Prompt: node .claude/skills/context7-auto-research/context7-api.js context "/vercel/next.js" "middleware configuration"
+Prompt: node .claude/skills/context7-auto-research/context7-api.cjs context "/vercel/next.js" "middleware configuration"
 ```
 
 **Response format:**
@@ -164,12 +164,12 @@ Use the fetched documentation to:
 
 ## Helper Script Usage
 
-The `context7-api.js` script provides two commands:
+The `context7-api.cjs` script provides two commands:
 
 ### Search Library
 
 ```bash
-node context7-api.js search <libraryName> <query>
+node context7-api.cjs search <libraryName> <query>
 ```
 
 - Returns matching libraries with metadata
@@ -178,7 +178,7 @@ node context7-api.js search <libraryName> <query>
 ### Get Context
 
 ```bash
-node context7-api.js context <libraryId> <query>
+node context7-api.cjs context <libraryId> <query>
 ```
 
 - Returns relevant documentation snippets
@@ -249,9 +249,9 @@ If not set, the API will use public rate limits (lower quota).
 **Skill Actions:**
 
 1. Detect trigger: "How do I use" + "useEffect" + "React 19"
-2. Search: `node context7-api.js search "react" "useEffect fetch data"`
+2. Search: `node context7-api.cjs search "react" "useEffect fetch data"`
 3. Select: `/facebook/react/v19.0.0` (version match)
-4. Fetch: `node context7-api.js context "/facebook/react/v19.0.0" "useEffect data fetching"`
+4. Fetch: `node context7-api.cjs context "/facebook/react/v19.0.0" "useEffect data fetching"`
 5. Respond with current React 19 patterns (e.g., using `use()` hook if applicable)
 
 ### Example 2: Next.js Configuration
@@ -261,9 +261,9 @@ If not set, the API will use public rate limits (lower quota).
 **Skill Actions:**
 
 1. Detect trigger: "配置" + "Next.js 15" + "中间件"
-2. Search: `node context7-api.js search "next.js" "middleware configuration"`
+2. Search: `node context7-api.cjs search "next.js" "middleware configuration"`
 3. Select: `/vercel/next.js/v15.1.8`
-4. Fetch: `node context7-api.js context "/vercel/next.js/v15.1.8" "middleware"`
+4. Fetch: `node context7-api.cjs context "/vercel/next.js/v15.1.8" "middleware"`
 5. Respond with Next.js 15 middleware setup
 
 ### Example 3: Prisma Relations
@@ -273,9 +273,9 @@ If not set, the API will use public rate limits (lower quota).
 **Skill Actions:**
 
 1. Detect trigger: "Show me how" + "Prisma"
-2. Search: `node context7-api.js search "prisma" "one-to-many relations"`
+2. Search: `node context7-api.cjs search "prisma" "one-to-many relations"`
 3. Select: `/prisma/prisma` (highest trust score)
-4. Fetch: `node context7-api.js context "/prisma/prisma" "one-to-many relations"`
+4. Fetch: `node context7-api.cjs context "/prisma/prisma" "one-to-many relations"`
 5. Respond with Prisma schema examples
 
 ## Architecture: Context Separation

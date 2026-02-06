@@ -83,10 +83,10 @@ Verify your configuration:
 
 ```bash
 # Search for React library
-node .claude/skills/context7-auto-research/context7-api.js search "react" "useEffect hook"
+node .claude/skills/context7-auto-research/context7-api.cjs search "react" "useEffect hook"
 
 # Get Next.js documentation
-node .claude/skills/context7-auto-research/context7-api.js context "/vercel/next.js" "middleware"
+node .claude/skills/context7-auto-research/context7-api.cjs context "/vercel/next.js" "middleware"
 ```
 
 If you see JSON responses, your setup is successful!
@@ -259,7 +259,7 @@ This project uses a **two-stage architecture**:
 ### Script Execution Fails
 ```bash
 # Ensure script has execute permissions
-chmod +x .claude/skills/context7-auto-research/context7-api.js
+chmod +x .claude/skills/context7-auto-research/context7-api.cjs
 
 # Ensure Node.js is installed
 node --version  # Should display version number

@@ -83,10 +83,10 @@ CONTEXT7_API_KEY=your_actual_api_key_here
 
 ```bash
 # 搜索 React 库
-node .claude/skills/context7-auto-research/context7-api.js search "react" "useEffect hook"
+node .claude/skills/context7-auto-research/context7-api.cjs search "react" "useEffect hook"
 
 # 获取 Next.js 文档
-node .claude/skills/context7-auto-research/context7-api.js context "/vercel/next.js" "middleware"
+node .claude/skills/context7-auto-research/context7-api.cjs context "/vercel/next.js" "middleware"
 ```
 
 如果看到 JSON 响应，说明配置成功！
@@ -259,7 +259,7 @@ Here's how to define many-to-many relations in Prisma...
 ### 脚本执行失败
 ```bash
 # 确保脚本有执行权限
-chmod +x .claude/skills/context7-auto-research/context7-api.js
+chmod +x .claude/skills/context7-auto-research/context7-api.cjs
 
 # 确保 Node.js 已安装
 node --version  # 应该显示版本号
