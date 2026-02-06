@@ -1,6 +1,6 @@
 {
   "name": "context7-auto-research",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Auto-research skill for Context7 - Automatically fetches up-to-date documentation when users ask about libraries and frameworks",
   "main": ".claude/skills/context7-auto-research/context7-api.cjs",
   "scripts": {
