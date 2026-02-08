@@ -67,6 +67,21 @@ function makeRequest(path, params = {}) {
   });
 }
 
+// Fix MSYS/Git Bash path conversion on Windows
+// When running in Git Bash, paths like "/jd/tenacity" get converted to "C:/Program Files/Git/jd/tenacity"
+function fixMsysPath(inputPath) {
+  if (!inputPath) return inputPath;
+
+  // Detect MSYS path conversion pattern
+  const msysPattern = /^[A-Za-z]:\/(?:Program Files(?:| \(x86\))\/Git|msys64|msys32|cygwin64|cygwin)\/(.+)$/i;
+  const match = inputPath.match(msysPattern);
+  if (match) {
+    return '/' + match[1];
+  }
+
+  return inputPath;
+}
+
 async function searchLibrary(libraryName, query) {
   try {
     const result = await makeRequest('/libs/search', {
@@ -82,8 +97,9 @@ async function searchLibrary(libraryName, query) {
 
 async function getContext(libraryId, query) {
   try {
+    const fixedLibraryId = fixMsysPath(libraryId);
     const result = await makeRequest('/context', {
-      libraryId,
+      libraryId: fixedLibraryId,
       query,
       type: 'json'
     });
