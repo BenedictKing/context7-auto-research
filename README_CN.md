@@ -27,21 +27,27 @@ Context7 Auto Research 是一个智能的 Claude Code 技能，当你询问关�
 
 ## 安装方式
 
-### 方式一：使用 add-skill 安装（推荐）
+### 方式一：使用 skill-master 安装（推荐）
 
-最简单的安装方式是使用 `add-skill` 工具：
+最简单的安装方式是使用 `skill-master` 工具：
 
 ```bash
-# 安装到 Claude Code
-npx add-skill BenedictKing/context7-auto-research
+# 全局安装到所有检测到的 AI 编程助手（Claude Code、Cursor、Codex 等）
+npx skill-master add -g BenedictKing/context7-auto-research
 
-# 或全局安装到所有检测到的 AI 编程助手（Claude Code、Cursor、Codex 等）
-npx add-skill BenedictKing/context7-auto-research -g
+# 或仅安装到当前项目
+npx skill-master add BenedictKing/context7-auto-research
 ```
 
 Skill 会自动安装到 `~/.claude/skills/context7-auto-research` 并被 Claude Code 加载。
 
-### 方式二：通过 Git Clone 手动安装
+### 方式二：使用 skills CLI 安装
+
+```bash
+npx skills add -g BenedictKing/context7-auto-research
+```
+
+### 方式三：通过 Git Clone 手动安装
 
 如果你偏好手动安装或想自定义设置：
 
